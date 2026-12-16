@@ -12,16 +12,12 @@ def P(n):
 def R(n):
  c=1
  while 1:
-  y=2
-  r=q=g=1
+  y=2;r=q=g=1
   while g<2:
-   x=y
-   for _ in range(r):y=(y*y+c)%n
-   k=0
-   while g<2>k-r:
-    for _ in range(min(32,r-k)):y=(y*y+c)%n;q=q*(x-y)%n
-    g=math.gcd(q,n)
-    k+=32
+   x=y;k=r
+   while g<2>0<k:
+    for _ in range(min(64,k)):y=(y*y+c)%n;q=q*(x-y)%n
+    g=math.gcd(q,n);k-=64
    r+=r
   if g<n:return g
   c+=1
@@ -29,13 +25,11 @@ def S(n):
  f=[]
  for p in range(2,98):
   while n%p<1:f+=p,;n//=p
- t=[n]
+ t=[n]*(n>1)
  for n in t:
-  if n>1:
-   if P(n):d=R(n);t+=d,n//d
-   else:f+=[n]
+  if P(n):d=R(n);t+=d,n//d
+  else:f+=n,
  return math.prod((p**-~f.count(p)-1)//(p-1) for p in set(f))
-i=os.getenv('MAKEFUN_INPUT_DIR','/input')
-o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+g=os.getenv;i=g('MAKEFUN_INPUT_DIR','/input');o=g('MAKEFUN_OUTPUT_DIR','/output')
 f,=os.listdir(i)
 print(*map(S,map(int,open(i+'/'+f).read().split()[1:])),sep='\n',file=open(o+'/'+f[:-2]+'out','w'))
