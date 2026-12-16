@@ -2,7 +2,7 @@ import os,math
 def P(n):
  d,s=n-1,0
  while~d&1:d//=2;s+=1
- for a in 2,3,5,7,11,13,17,19,23,29,31,37:
+ for a in range(2,38):
   x=pow(a,d,n)
   if x-1 and x+1-n:
    for _ in range(s-1):
@@ -19,16 +19,16 @@ def R(n):
    for _ in range(r):y=(y*y+c)%n
    k=0
    while g<2>k-r:
-    for _ in range(min(128,r-k)):y=(y*y+c)%n;q=q*(x-y)%n
+    for _ in range(min(32,r-k)):y=(y*y+c)%n;q=q*(x-y)%n
     g=math.gcd(q,n)
-    k+=128
+    k+=32
    r+=r
   if g<n:return g
   c+=1
 def S(n):
  f=[]
- for p in range(2,99):
-  while n%p<1:f+=[p];n//=p
+ for p in range(2,98):
+  while n%p<1:f+=p,;n//=p
  t=[n]
  for n in t:
   if n>1:
